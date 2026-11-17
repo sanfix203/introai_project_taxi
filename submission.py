@@ -1,4 +1,4 @@
-# Gabriele Sanfilippo SM3201617
+# Gabriele Sanfilippo SM3201618
 
 # The solution proposed is based on A* search algorithm
 

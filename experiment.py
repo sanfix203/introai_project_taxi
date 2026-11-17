@@ -1,4 +1,4 @@
-# Gabriele Sanfilippo SM3201617
+# Gabriele Sanfilippo SM3201618
 
 # this is a debugging file to experiment with
 # the state rapresentation and the search algorithm
