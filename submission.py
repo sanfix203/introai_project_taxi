@@ -1,5 +1,9 @@
 # Gabriele Sanfilippo SM3201618
 
+# The project's repository, along with its
+# development history, is available here:
+# https://github.com/sanfix203/introai_project_taxi.git
+
 # The solution proposed is based on A* search algorithm
 
 from .environment import PASSENGER_WAITING, PASSENGER_IN_TAXI
