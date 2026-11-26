@@ -25,7 +25,7 @@ class Agent():
     return 0 # Fallback
 
   def heuristic(self, state):
-    # The heuristic functino is based on the Manhattan distance
+    # The heuristic function is based on the Manhattan distance
     x, y, status, p_loc, d_loc = state
 
     px, py = self.env.stations[p_loc]["pos"]
@@ -46,12 +46,12 @@ class Agent():
     env = self.env
     start = env.get_state()
 
+    # Creating the priority queue for the frontier
     tie = count()
     frontier = [(self.heuristic(start), next(tie), 0, start)]
     best_g = {start: 0}
     parent = {start: None}
     closed = set() 
-
 
     while frontier:
       f, _, g, state = heapq.heappop(frontier)
@@ -60,6 +60,7 @@ class Agent():
           continue
       closed.add(state)
 
+      # Check if the current state is the goal state
       if env.is_goal(state):
         actions = []
         while parent[state] is not None:
@@ -69,6 +70,7 @@ class Agent():
         self.plan = actions
         return
 
+      # Expand the current state by exploring its possible actions
       for action in env.get_possible_actions(state):
         nxt = env.get_successor(state, action)
         if nxt in closed:
@@ -76,6 +78,7 @@ class Agent():
 
         new_g = g + env.get_action_cost(state, action)
 
+        # if the new g value is better than the best g value for the next state, update it and add to the frontier
         if new_g < best_g.get(nxt, float("inf")):
           best_g[nxt] = new_g
           parent[nxt] = (state, action)
