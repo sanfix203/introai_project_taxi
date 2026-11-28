@@ -11,9 +11,17 @@ env = TaxiWorld(render_mode=RenderMode.RGB_ARRAY)
 
 state = env.get_state()
 print("state:", state)
-
-actions = env.get_possible_actions(state)
-print("legal actions:", actions)
+print("legal actions:", env.get_possible_actions(state))
 
 agent = Agent(env)
 print("h(start) =", agent.heuristic(state))
+print("plan:", agent.plan)
+
+cost = 0
+s = state
+for a in agent.plan:
+    cost += env.get_action_cost(s, a)
+    s = env.get_successor(s, a)
+print("plan cost =", cost, "steps =", len(agent.plan))
+
+print("admissible at start:", agent.heuristic(state) <= cost)
